@@ -1,4 +1,11 @@
 require('dotenv').config();
+
+// Validate required environment variables on startup
+if (!process.env.JWT_SECRET) {
+  console.error('FATAL: JWT_SECRET environment variable is not configured. Exiting.');
+  process.exit(1);
+}
+
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');

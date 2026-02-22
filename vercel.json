@@ -12,7 +12,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "https://smart-travel-planner-api.onrender.com/api/$1"
+      "dest": "$BACKEND_API_URL/api/$1"
     },
     {
       "src": "/(.*)",

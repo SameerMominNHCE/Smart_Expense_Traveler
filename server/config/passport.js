@@ -8,7 +8,7 @@ module.exports = (passport) => {
   // JWT Strategy
   const jwtOptions = {
     jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-    secretOrKey: process.env.JWT_SECRET || 'fallback_secret',
+    secretOrKey: process.env.JWT_SECRET,
   };
 
   passport.use(
