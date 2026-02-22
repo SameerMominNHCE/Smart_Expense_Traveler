@@ -20,6 +20,20 @@ const CATEGORIES = [
   { value: 'other', label: 'Other', icon: '📦', color: '#6B7280' },
 ];
 
+const hexToRgba = (hex, alpha = 1) => {
+  const colorMap = {
+    '#3B82F6': `59,130,246`,
+    '#F59E0B': `245,158,11`,
+    '#8B5CF6': `139,92,246`,
+    '#10B981': `16,185,129`,
+    '#EC4899': `236,72,153`,
+    '#EF4444': `239,68,68`,
+    '#6B7280': `107,114,128`,
+  };
+  const rgb = colorMap[hex] || '107,114,128';
+  return `rgba(${rgb},${alpha})`;
+};
+
 const ExpenseTracker = () => {
   const { tripId } = useParams();
   const navigate = useNavigate();
@@ -163,7 +177,7 @@ const ExpenseTracker = () => {
                       onClick={() => setForm({ ...form, category: cat.value })}
                       style={{
                         padding: '0.4rem 0.9rem', borderRadius: 20, cursor: 'pointer', fontSize: '0.85rem',
-                        background: form.category === cat.value ? `rgba(${cat.color === '#3B82F6' ? '59,130,246' : cat.color === '#F59E0B' ? '245,158,11' : cat.color === '#8B5CF6' ? '139,92,246' : cat.color === '#10B981' ? '16,185,129' : cat.color === '#EC4899' ? '236,72,153' : cat.color === '#EF4444' ? '239,68,68' : '107,114,128'},0.3)` : 'rgba(255,255,255,0.06)',
+                        background: form.category === cat.value ? hexToRgba(cat.color, 0.3) : 'rgba(255,255,255,0.06)',
                         border: form.category === cat.value ? `1px solid ${cat.color}` : '1px solid rgba(255,255,255,0.1)',
                         color: form.category === cat.value ? cat.color : '#fff', transition: 'all 0.2s',
                       }}>

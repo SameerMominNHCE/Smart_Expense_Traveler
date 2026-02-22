@@ -1,5 +1,6 @@
 const { Strategy: JwtStrategy, ExtractJwt } = require('passport-jwt');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
+const crypto = require('crypto');
 const User = require('../models/User');
 const logger = require('../utils/logger');
 
@@ -47,7 +48,7 @@ module.exports = (passport) => {
                   email: profile.emails[0].value,
                   googleId: profile.id,
                   avatar: profile.photos[0]?.value,
-                  password: Math.random().toString(36).slice(-8) + Math.random().toString(36).slice(-8),
+                  password: crypto.randomBytes(24).toString('hex'),
                 });
               }
             }
