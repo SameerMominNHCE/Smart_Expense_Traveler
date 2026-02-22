@@ -17,7 +17,7 @@ const sendEmail = async ({ to, subject, html, text }) => {
     to,
     subject,
     html,
-    text: text || html?.replace(/<[^>]*>/g, ''),
+    text: text || 'Please view this email in an HTML-capable email client.',
   };
 
   const info = await transporter.sendMail(mailOptions);
